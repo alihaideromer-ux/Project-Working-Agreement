@@ -1,6 +1,6 @@
 # Project Evolution Framework
 
-**Version:** 1.3  
+**Version:** 1.4  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## 1. Purpose
@@ -119,7 +119,7 @@ A milestone is complete only when its criteria are met and evidence is recorded.
 Every meaningful approved change, feature, refactor, or upgrade follows **Plan → Document → Execute → Verify → Close**. This lifecycle is mandatory and is recorded in the target project's repository, never in this universal agreement repository.
 
 ### 7.1 Plan
-Finalize and record the objective, rationale, scope, exclusions, dependencies, affected areas, risks/assumptions, acceptance criteria, verification method, execution sequence, and closure conditions. Keep unapproved ideas separate from committed work.
+Finalize and record the objective, rationale, scope, exclusions, dependencies, affected areas, risks/assumptions, acceptance criteria, verification method, execution sequence, and closure conditions. Include a lightweight documentation impact assessment: name the project-owned records expected to change and the reason for each. Update only records affected by the change; do not create or modify documents merely to satisfy a checklist. Keep unapproved ideas separate from committed work.
 
 ### 7.2 Document and commit before implementation
 Before implementation, update the relevant project-owned records: roadmap/milestone, requirements, architecture, task breakdown, and current state where affected. The plan must make the intended path forward and completion criteria unambiguous. Commit these updates to the project's canonical Git repository and confirm the commit. A meaningful implementation must not begin before this gate is satisfied.
@@ -146,6 +146,9 @@ Use these states consistently for a planned change:
 - `blocked`, `deferred`, or `cancelled` — disposition and reason recorded; not represented as complete.
 
 These statuses describe lifecycle state, not project identity or architecture. Apply only the records needed by the project's complexity.
+
+### 7.7 Verification status versus change lifecycle
+Use `verified` for an individual implementation, requirement, or check that passed its defined verification. It is evidence about that item, not a synonym for formal change closure. Use `verified_pending_closure` when all acceptance criteria for the planned change have passed but affected documentation and the closure commit remain. Use `closed_verified` only after evidence is recorded, affected records are reconciled, and the closure commit is confirmed. A successful test, build, deployment, or component-level verification alone never closes the whole change.
 
 ## 8. Git branch management
 

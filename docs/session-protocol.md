@@ -1,6 +1,6 @@
 # Session Protocol
 
-**Version:** 1.3  
+**Version:** 1.4  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## Start: resume from evidence
@@ -35,6 +35,8 @@ Follow the [Git Branch Management Protocol](branch-management-protocol.md). The 
 
 ## Decide: define one bounded objective
 
+The user approves meaningful objectives, scope, priorities, and material plan changes. The assistant may investigate and propose independently, then execute the approved bounded plan without asking for approval for every routine implementation choice. Routine choices must remain within scope and preserve agreed requirements. Material changes to scope, acceptance criteria, dependencies, architecture direction, or risk require renewed user agreement and an updated plan commit before the changed work proceeds. Destructive or high-impact Git operations require explicit approval. When authority or consequences are unclear, preserve state and ask.
+
 Before execution, record or confirm:
 - Objective.
 - Reason / requirement reference.
@@ -44,7 +46,7 @@ Before execution, record or confirm:
 - Risks and uncertain assumptions.
 - Acceptance criteria.
 - Verification method.
-- Expected documentation updates.
+- Expected documentation updates, identified through a lightweight impact assessment. Name only records expected to change and why; do not update unrelated documents merely to satisfy a checklist.
 
 If a critical assumption is uncertain, run a small, time-boxed feasibility test first. Use the result to continue, change approach, or park the work.
 
@@ -102,7 +104,7 @@ Update all affected records in the target project's canonical repository:
 
 Keep documents mutually consistent. Remove stale next-action references and link superseded records rather than erasing important history.
 
-Commit documentation and implementation changes to the canonical project repository when access and permissions allow. Report the commit SHA and changed paths only after successful confirmation.
+Routine implementation and supporting commits follow the project's documented Git workflow. The approved plan commit and formal closure commit are mandatory gates: if either cannot be created or confirmed, pause at that gate and report the blocker. Do not treat the plan as approved for implementation or the change as formally closed without its required confirmed commit. Report commit SHAs and changed paths only after successful confirmation.
 
 ## Branch integration and cleanup
 
