@@ -1,6 +1,6 @@
 # Session Protocol
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## Start: resume from evidence
@@ -21,6 +21,17 @@
    - Discrepancies requiring a decision.
 
 Do not start broad implementation before this checkpoint and scope agreement.
+
+## Branch checkpoint and working-branch selection
+
+Before branch-sensitive work:
+1. Inspect the current branch, working-tree status, uncommitted changes, upstream tracking, local and remote branches, and relevant recent history.
+2. Read the target project's branch strategy and branch-protection/merge policy if documented.
+3. Confirm the intended base branch and working branch. Do not switch branches while uncommitted work could be lost or carried into the wrong task; preserve or safely resolve it first.
+4. If no project strategy exists, propose a proportionate strategy and record the agreed policy in the target project's repository before adopting ongoing conventions.
+5. Create or reuse a task-appropriate branch only after confirming its purpose, base, and whether it already contains work.
+
+Follow the [Git Branch Management Protocol](branch-management-protocol.md). The actual branch names, settings, and project-specific workflow remain in the project repository.
 
 ## Decide: define one bounded objective
 
@@ -52,6 +63,12 @@ For an approved meaningful change or upgrade, implementation starts only after t
 All project-specific content remains in the target project's repository. This universal protocol contains no individual project's roadmap, architecture, tasks, or status.
 
 ## Execute: preserve boundaries
+
+- Execute on the agreed working branch; do not accidentally develop on the wrong branch.
+- Keep commits focused and traceable to the documented task or change.
+- Before synchronizing, merging, rebasing, cherry-picking, or switching branches, inspect working-tree cleanliness, source/target commits, and potential conflicts.
+- Do not rewrite shared history or force-push without explicit approval.
+
 
 - Work only within the agreed scope.
 - Keep changes cohesive and reviewable.
@@ -86,6 +103,10 @@ Update all affected records in the target project's canonical repository:
 Keep documents mutually consistent. Remove stale next-action references and link superseded records rather than erasing important history.
 
 Commit documentation and implementation changes to the canonical project repository when access and permissions allow. Report the commit SHA and changed paths only after successful confirmation.
+
+## Branch integration and cleanup
+
+Before integration, confirm the source branch, destination branch, intended commit range, acceptance criteria, required checks, and conflict status. Use the project's documented merge or promotion method. After integration, verify the destination branch contains the intended result and record the merge/integration commit or equivalent evidence. Delete a working branch only after confirming it is safely integrated and no longer needed; otherwise document why it remains.
 
 ## Formal change closure
 
