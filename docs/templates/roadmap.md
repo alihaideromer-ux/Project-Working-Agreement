@@ -78,3 +78,14 @@ Use this section for each approved, meaningful change or upgrade. Keep the detai
 - **Closure commit SHA:**
 - **Remaining issues / follow-up candidates:**
 - **Final disposition and date:**
+
+
+## Branch reference (when branch-based execution is used)
+- **Working branch:**
+- **Base branch / starting commit:**
+- **Branch purpose / task reference:**
+- **Integration destination:**
+- **Required checks before integration:**
+- **Integration method:**
+- **Integration commit / evidence:**
+- **Cleanup or retention decision:**
