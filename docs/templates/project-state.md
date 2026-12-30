@@ -61,3 +61,16 @@
 - [ ] New decisions are recorded.
 - [ ] Unverified work is labelled accurately.
 - [ ] Next action is executable and unambiguous.
+
+
+## Active change / upgrade lifecycle (when applicable)
+- **Change ID:**
+- **Lifecycle status:** proposed | approved_planned | in_progress | implemented_unverified | verified_pending_closure | closed_verified | blocked | deferred | cancelled
+- **Approved plan reference:**
+- **Plan commit SHA:**
+- **Acceptance criteria / verification reference:**
+- **Current execution checkpoint:**
+- **Closure conditions:**
+- **Closure documentation status:**
+- **Closure commit SHA:**
+- **Remaining issues / follow-up candidates:**
