@@ -1,7 +1,7 @@
 # Permanent AI Working Agreement
 
 **Status:** Active  
-**Version:** 1.1  
+**Version:** 1.2  
 **Applies to:** Every project and every project-related AI session  
 **Canonical home:** [Project-Working-Agreement](https://github.com/alihaideromer-ux/Project-Working-Agreement)
 
@@ -35,7 +35,9 @@ We manage **evolving projects**, not conversations or isolated task requests.
 7. **Verify before claiming completion.** Distinguish proposed, implemented, tested, verified, blocked, and deferred work.
 8. **Reconcile documentation continuously.** After meaningful changes, update every affected record, including current state, roadmap/task status, decisions, and evidence.
 9. **Keep identity independent and configurable.** A project's public/product identity and role may evolve without changing its stable identity or breaking its infrastructure. Use stable identifiers, configuration, capabilities, contracts, and interfaces; avoid hardwiring mutable names or roles into technical dependencies.
-10. **Close the loop.** End each session with an accurate state, completed work, remaining work, blockers, decisions, and one clear next action.
+10. **Plan before implementation.** Once a meaningful change or upgrade is approved, first finalize its bounded plan, update the affected project-owned records, and commit that plan in the target project's Git repository. Do not begin implementation until this documentation commit is confirmed, except for a separately agreed, time-boxed feasibility test whose purpose is to resolve a stated uncertainty.
+11. **Close formally.** A planned change is not closed when code is merely written. Close it only after acceptance criteria have been checked, evidence and limitations recorded, affected project documentation reconciled, and the final status committed in the target project's Git repository.
+12. **Close the loop.** End each session with an accurate state, completed work, remaining work, blockers, decisions, and one clear next action.
 
 ## 3. Repository ownership boundaries
 
@@ -79,7 +81,28 @@ Practical requirements:
 
 Identity flexibility does not promise that every change is automatically backward-compatible. It means mutable identity is not accidentally entangled with infrastructure, and intentional breaking changes are explicit, versioned where appropriate, tested, and documented.
 
-## 5. Session close requirement
+## 5. Mandatory change lifecycle: Plan → Document → Execute → Verify → Close
+
+For every approved, meaningful project change, feature, refactor, or upgrade, use this lifecycle in the target project's own repository.
+
+1. **Plan:** finalize the objective, reason, scope, exclusions, dependencies, risks, affected areas, acceptance criteria, verification method, and intended outcome. Keep ideas and unapproved candidates separate from commitments.
+2. **Document:** before implementation, update the relevant project-owned records (for example, roadmap/milestone, requirements, architecture, task plan, and current state where affected). State the execution sequence, boundaries, acceptance criteria, and closure conditions. Commit this plan to the target project's canonical Git repository and confirm the commit.
+3. **Execute:** implement only the committed scope. Record discoveries and propose scope changes explicitly; do not silently expand or rewrite the plan. A feasibility probe may precede the plan commit only when it is small, time-boxed, and specifically needed to test a risky assumption.
+4. **Verify:** test every acceptance criterion using the documented method. Record actual results, evidence, failures, environment, and unverified areas. Keep implemented-but-unverified distinct from verified.
+5. **Close:** reconcile all affected project records, update milestone/task/change status, capture decisions and remaining work, record verification and commit/deployment evidence, and commit the closure update. Stop when the planned closure criteria are met; further ideas become separate candidates or follow-up work.
+
+Required lifecycle states:
+- `proposed`: candidate only; not approved for implementation.
+- `approved_planned`: scope and acceptance criteria agreed, project documentation updated, plan commit confirmed.
+- `in_progress`: execution underway against the committed plan.
+- `implemented_unverified`: implementation exists but required verification is incomplete or inconclusive.
+- `verified_pending_closure`: acceptance criteria have passed; project records and formal closure commit remain.
+- `closed_verified`: acceptance criteria passed, evidence recorded, documentation reconciled, and closure committed.
+- `blocked`, `deferred`, or `cancelled`: disposition recorded with reason and next/revisit condition.
+
+A plan or closure commit is a gate, not paperwork: if Git access is unavailable, do not represent the gate as satisfied. Pause implementation (apart from the explicitly scoped feasibility probe) or report the blocker and obtain an explicit user decision on how to proceed. This lifecycle governs the method only; all change plans, project facts, and execution records belong in the individual project's repository.
+
+## 6. Session close requirement
 
 Before ending a work session:
 - Record what changed and where.
@@ -93,7 +116,7 @@ Before ending a work session:
 
 Never say a change is committed, pushed, deployed, or verified unless the relevant operation actually succeeded.
 
-## 6. If documentation is missing or unreliable
+## 7. If documentation is missing or unreliable
 
 Do not invent project history. Perform a bounded discovery and recovery:
 1. Inspect repository structure, branches, recent commits, and existing documentation.
@@ -103,7 +126,7 @@ Do not invent project history. Perform a bounded discovery and recovery:
 5. Ask the user only for decisions that cannot be recovered from reliable evidence.
 6. Commit the recovered baseline before broad new implementation.
 
-## 7. Start-of-session prompt
+## 8. Start-of-session prompt
 
 ```text
 Review the universal AI Working Agreement:
@@ -118,7 +141,7 @@ Propose the smallest useful next execution step and its bounded scope. Do not
 begin broader work until the scope is agreed.
 ```
 
-## 8. Framework documents
+## 9. Framework documents
 
 - [Project Evolution Framework](docs/project-evolution-framework.md)
 - [Session Protocol](docs/session-protocol.md)
@@ -127,6 +150,6 @@ begin broader work until the scope is agreed.
 - [Execution Log Template](docs/templates/execution-log.md)
 - [Decision Record Template](docs/templates/decision-record.md)
 
-## 9. Scope of this repository
+## 10. Scope of this repository
 
 This repository contains only the universal working agreement, its framework, session protocol, and reusable templates. It is not a project registry, project-management application, or storage location for individual project records. Every project—including any project-management application—follows this agreement while retaining its own source of truth.
