@@ -1,6 +1,6 @@
 # Project Evolution Framework
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## 1. Purpose
@@ -114,7 +114,40 @@ Every milestone must specify:
 
 A milestone is complete only when its criteria are met and evidence is recorded. Stop at milestone boundaries for review; do not automatically expand into the next milestone.
 
-## 7. Task contract
+## 7. Mandatory lifecycle for approved changes and upgrades
+
+Every meaningful approved change, feature, refactor, or upgrade follows **Plan → Document → Execute → Verify → Close**. This lifecycle is mandatory and is recorded in the target project's repository, never in this universal agreement repository.
+
+### 7.1 Plan
+Finalize and record the objective, rationale, scope, exclusions, dependencies, affected areas, risks/assumptions, acceptance criteria, verification method, execution sequence, and closure conditions. Keep unapproved ideas separate from committed work.
+
+### 7.2 Document and commit before implementation
+Before implementation, update the relevant project-owned records: roadmap/milestone, requirements, architecture, task breakdown, and current state where affected. The plan must make the intended path forward and completion criteria unambiguous. Commit these updates to the project's canonical Git repository and confirm the commit. A meaningful implementation must not begin before this gate is satisfied.
+
+A narrowly scoped, time-boxed feasibility probe is allowed before the plan commit only when it is necessary to test a risky or uncertain assumption. It is not authorization for broad implementation; its scope and findings must feed the finalized plan. If Git access is unavailable, pause and report the blocker rather than silently bypassing the gate.
+
+### 7.3 Execute
+Execute against the committed scope and sequence. Record discoveries. Any change to scope, acceptance criteria, dependencies, or approach that materially changes the plan must be reviewed, documented, and committed before proceeding with the changed work. Do not silently expand the milestone.
+
+### 7.4 Verify
+Evaluate each acceptance criterion using the planned verification method. Record reproducible checks, actual outcomes, evidence, failures, limitations, environment, and unverified areas. Implementation alone is not verification.
+
+### 7.5 Close and reconcile
+Update all affected project records, statuses, decisions, evidence, and the exact next action. Record remaining defects and follow-up candidates separately. Commit the closure reconciliation. A change is formally closed only when acceptance criteria pass, evidence is recorded, documentation is reconciled, and the closure commit is confirmed.
+
+### 7.6 Lifecycle states
+Use these states consistently for a planned change:
+- `proposed` — candidate, not approved for implementation.
+- `approved_planned` — plan agreed, relevant project docs updated, plan commit confirmed.
+- `in_progress` — implementation underway against the committed plan.
+- `implemented_unverified` — code/work exists but required verification is incomplete or inconclusive.
+- `verified_pending_closure` — acceptance criteria passed; documentation/closure commit remains.
+- `closed_verified` — acceptance criteria passed, evidence recorded, documentation reconciled, closure commit confirmed.
+- `blocked`, `deferred`, or `cancelled` — disposition and reason recorded; not represented as complete.
+
+These statuses describe lifecycle state, not project identity or architecture. Apply only the records needed by the project's complexity.
+
+## 8. Task contract
 
 Every active task should include:
 - Unique task reference.
@@ -128,7 +161,7 @@ Every active task should include:
 
 Keep tasks small enough to verify. Split tasks that contain unrelated outcomes.
 
-## 8. State and evidence model
+## 9. State and evidence model
 
 Use statuses consistently:
 - `proposed`
@@ -143,7 +176,7 @@ Use statuses consistently:
 
 Do not equate implementation with verification. Evidence may include test output, reproducible steps, commit SHA, deployment URL, screenshots, logs, or measured behavior. Record the evidence type and what it actually proves.
 
-## 9. Change and discrepancy management
+## 10. Change and discrepancy management
 
 When implementation and documentation disagree:
 1. Identify the exact disagreement.
@@ -155,7 +188,7 @@ When implementation and documentation disagree:
 
 Never silently overwrite a previously accepted requirement or decision. Mark it superseded and link the replacement.
 
-## 10. Scaling the framework
+## 11. Scaling the framework
 
 Scale documentation with project complexity:
 - **Small project:** a compact identity/state file, roadmap, task list, and log may be enough.
@@ -164,7 +197,7 @@ Scale documentation with project complexity:
 
 Do not create documents merely to satisfy a template. Every record must have a clear purpose, owner, update trigger, and canonical location.
 
-## 11. Definition of a healthy project
+## 12. Definition of a healthy project
 
 A new session can determine, from the project's own repository:
 - What the project is currently intended to achieve.
