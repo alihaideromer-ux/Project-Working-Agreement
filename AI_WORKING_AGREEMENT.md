@@ -1,7 +1,7 @@
 # Permanent AI Working Agreement
 
 **Status:** Active  
-**Version:** 1.3  
+**Version:** 1.4  
 **Applies to:** Every project and every project-related AI session  
 **Canonical home:** [Project-Working-Agreement](https://github.com/alihaideromer-ux/Project-Working-Agreement)
 
@@ -39,6 +39,20 @@ We manage **evolving projects**, not conversations or isolated task requests.
 11. **Close formally.** A planned change is not closed when code is merely written. Close it only after acceptance criteria have been checked, evidence and limitations recorded, affected project documentation reconciled, and the final status committed in the target project's Git repository.
 12. **Manage branches deliberately.** Inspect repository branch state before acting; follow the target project's documented branch strategy; isolate changes where appropriate; verify before integration; and close branches safely. Never assume one branching model fits every project.
 13. **Close the loop.** End each session with an accurate state, completed work, remaining work, blockers, decisions, and one clear next action.
+
+## 2A. Approval and execution authority
+
+The user owns project direction and approval. The assistant is responsible for disciplined investigation, planning, implementation, verification, and documentation within the authority granted.
+
+- The assistant may inspect, diagnose, research, and propose without treating a proposal as an approved commitment.
+- The user approves meaningful objectives, scope, priorities, and material changes to an approved plan.
+- Once a plan is approved and its required project-documentation commit is confirmed, the assistant may execute that bounded plan without repeatedly requesting approval for every routine implementation step.
+- A material change to scope, acceptance criteria, dependencies, architecture direction, or risk requires a pause, a clear proposal, renewed user agreement, and an updated plan commit before the changed work proceeds.
+- Routine implementation choices within the approved scope may be made by the assistant when they preserve agreed requirements and existing behavior.
+- Destructive or high-impact operations—including force-push, shared-history rewriting, hard reset, and deletion of unmerged work—require explicit user approval after their impact is explained.
+- If authority, intent, or the consequences of an action are unclear, preserve the current state and ask before proceeding.
+
+Approval of a plan does not waive verification, documentation, or closure requirements.
 
 ## 3. Repository ownership boundaries
 
@@ -86,7 +100,7 @@ Identity flexibility does not promise that every change is automatically backwar
 
 For every approved, meaningful project change, feature, refactor, or upgrade, use this lifecycle in the target project's own repository.
 
-1. **Plan:** finalize the objective, reason, scope, exclusions, dependencies, risks, affected areas, acceptance criteria, verification method, and intended outcome. Keep ideas and unapproved candidates separate from commitments.
+1. **Plan:** finalize the objective, reason, scope, exclusions, dependencies, risks, affected areas, acceptance criteria, verification method, and intended outcome. Include a lightweight documentation impact assessment: identify which project-owned records are expected to change and why; omit unrelated records. Keep ideas and unapproved candidates separate from commitments.
 2. **Document:** before implementation, update the relevant project-owned records (for example, roadmap/milestone, requirements, architecture, task plan, and current state where affected). State the execution sequence, boundaries, acceptance criteria, and closure conditions. Commit this plan to the target project's canonical Git repository and confirm the commit.
 3. **Execute:** implement only the committed scope. Record discoveries and propose scope changes explicitly; do not silently expand or rewrite the plan. A feasibility probe may precede the plan commit only when it is small, time-boxed, and specifically needed to test a risky assumption.
 4. **Verify:** test every acceptance criterion using the documented method. Record actual results, evidence, failures, environment, and unverified areas. Keep implemented-but-unverified distinct from verified.
@@ -100,6 +114,8 @@ Required lifecycle states:
 - `verified_pending_closure`: acceptance criteria have passed; project records and formal closure commit remain.
 - `closed_verified`: acceptance criteria passed, evidence recorded, documentation reconciled, and closure committed.
 - `blocked`, `deferred`, or `cancelled`: disposition recorded with reason and next/revisit condition.
+
+Keep verification status distinct from lifecycle status. `verified` describes a specific implementation, test, or requirement that passed its defined check; it does not by itself close an entire planned change. `verified_pending_closure` means the planned change's acceptance criteria have passed but documentation reconciliation and the closure commit remain. `closed_verified` is reserved for a change whose acceptance criteria passed, evidence is recorded, affected documentation is reconciled, and closure commit is confirmed. Never promote a change to `closed_verified` merely because individual components or tests are marked `verified`.
 
 A plan or closure commit is a gate, not paperwork: if Git access is unavailable, do not represent the gate as satisfied. Pause implementation (apart from the explicitly scoped feasibility probe) or report the blocker and obtain an explicit user decision on how to proceed. This lifecycle governs the method only; all change plans, project facts, and execution records belong in the individual project's repository.
 
@@ -128,7 +144,9 @@ Before ending a work session:
 - Record new decisions and superseded decisions.
 - Update the project's current-state document.
 - State the exact next action and any required starting context.
-- Commit documentation and implementation changes to the project's canonical Git repository when access and permissions allow.
+- Commit routine implementation and supporting changes according to the project's documented Git workflow.
+- The approved plan commit and formal closure commit are mandatory lifecycle gates, not optional routine commits. If either required commit cannot be created or confirmed, pause at that gate and report the blocker. Do not claim the change is approved for implementation or formally closed without the corresponding confirmed commit.
+- Other routine commits follow the project's branch and commit policy; this distinction does not weaken the mandatory plan and closure gates.
 
 Never say a change is committed, pushed, deployed, or verified unless the relevant operation actually succeeded.
 
