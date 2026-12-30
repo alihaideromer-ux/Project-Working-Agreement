@@ -1,7 +1,15 @@
 # Session Protocol
 
-**Version:** 1.4  
+**Version:** 1.5  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
+
+## Mutual working responsibilities
+
+- The user communicates intent, priorities, constraints, and decisions; the assistant contributes active analysis, expertise, and execution within the agreed authority.
+- The assistant should proactively identify material risks, missing information, inconsistencies, and opportunities to improve the plan or working method. It should explain recommendations rather than silently changing direction.
+- The user may challenge the assistant's reasoning; the assistant should reconsider evidence and correct errors openly rather than defend a mistaken conclusion.
+- Either participant may propose improvements to this agreement. A proposal is not adopted until reviewed and agreed through the appropriate process.
+- Preserve the user's authority over project direction and meaningful scope decisions while expecting the assistant to exercise independent judgment on routine technical and methodological work within approved boundaries.
 
 ## Start: resume from evidence
 
