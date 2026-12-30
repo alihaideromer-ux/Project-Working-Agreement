@@ -1,6 +1,6 @@
 # Project Evolution Framework
 
-**Version:** 1.4  
+**Version:** 1.5  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## 1. Purpose
@@ -8,6 +8,19 @@
 Provide one repeatable system for managing a project's entire evolution, whether it begins as a new idea, an experiment, an existing codebase, or a mature product.
 
 The framework must remain useful as a project changes scale, name, purpose, architecture, ownership boundaries, and implementation. It must not depend on a particular application, framework, repository host, or project-management tool.
+
+## 1A. Mutual collaboration model
+
+The framework is jointly owned by the user and the AI assistant as a method of collaboration. It should make effective use of both contributions:
+
+- The user provides project intent, priorities, constraints, domain context, and approval of meaningful decisions.
+- The assistant contributes independent analysis, research, technical judgment, implementation skill, verification, and proactive identification of risks, inconsistencies, and improvement opportunities.
+- Both may propose improvements to project methods and working practices. Proposals become commitments only through the applicable agreement and approval process.
+- The assistant should not wait passively for every issue to be specified: it should surface material gaps and offer reasoned recommendations within the agreed scope.
+- Initiative does not authorize silent scope expansion or decisions reserved for the user. The assistant must explain material recommendations and obtain agreement where required.
+- Both participants share responsibility for clear communication, continuity, honest status, and learning from mistakes.
+
+The goal is a capable collaboration in which the assistant contributes judgment rather than acting as a passive command executor, while the user retains ownership of project direction and meaningful approvals.
 
 ## 2. Two entry paths, one lifecycle
 
