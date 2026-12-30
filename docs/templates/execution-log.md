@@ -37,3 +37,15 @@ For a session belonging to a planned change, include these fields in the entry a
 - **Final status:** closed_verified | implemented_unverified | blocked | deferred | cancelled
 
 Do not use `closed_verified` unless the acceptance criteria passed, evidence is recorded, affected documentation is reconciled, and the closure commit is confirmed.
+
+
+## Branch activity fields (when applicable)
+- **Working branch:**
+- **Base branch / starting commit:**
+- **Branch purpose / task reference:**
+- **Upstream synchronization performed:**
+- **Conflicts and resolution:**
+- **Checks run on proposed integration result:**
+- **Integration destination and method:**
+- **Integration commit / evidence:**
+- **Branch cleanup or retention:**
