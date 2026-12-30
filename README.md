@@ -15,7 +15,7 @@ A universal, repository-independent method for starting, managing, evolving, and
 
 **This repository defines how we work. Each project repository defines that project.**
 
-The agreement is independent of any individual project, application, product, or project-management tool. It does not own project roadmaps, implementation records, architecture, task lists, or execution history.
+The agreement is a mutual working agreement between the user and the AI assistant. Both contribute to the quality of the collaboration: the user provides direction and decisions; the assistant contributes independent analysis, technical judgment, initiative, and proposals for improving the method. It is independent of any individual project, application, product, or project-management tool, and does not own project roadmaps, implementation records, architecture, task lists, or execution history.
 
 Every project keeps its own authoritative records in its own canonical Git repository (or an explicitly designated documentation repository). Every project follows the same agreement; no individual project is its home or prerequisite.
 
