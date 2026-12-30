@@ -1,6 +1,6 @@
 # Project Evolution Framework
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## 1. Purpose
@@ -147,7 +147,41 @@ Use these states consistently for a planned change:
 
 These statuses describe lifecycle state, not project identity or architecture. Apply only the records needed by the project's complexity.
 
-## 8. Task contract
+## 8. Git branch management
+
+Every project chooses and documents a branch strategy appropriate to its delivery model, complexity, collaboration needs, deployment process, and risk. The universal agreement does not mandate Git Flow, trunk-based development, or any fixed branch taxonomy.
+
+### 8.1 Strategy selection and ownership
+- Record the chosen strategy and rationale in the project's own repository using the reusable [Git Branch Strategy Template](templates/git-branch-strategy.md) or an equivalent project-owned record.
+- Define the default/integration branch, working-branch types and naming, branch lifetime, review requirements, merge method, protection rules, release/support branch policy, and deployment relationship where relevant.
+- Keep actual branch names, protection settings, rulesets, remote configuration, and deployment mappings project-specific. Never place them in this universal agreement repository.
+- Choose the lightest strategy that safely supports the project. Small solo projects may use a simple short-lived-branch or direct-commit workflow if explicitly documented; collaborative or higher-risk work may require pull requests, reviews, and protected branches.
+
+### 8.2 Branch purpose and naming
+Where separate branches are useful, use clear, consistent names that communicate intent and task reference. Common categories may include feature/, fix/, upgrade/, experiment/, release/, and hotfix/. These are examples, not mandatory categories; each project defines its convention. Avoid ambiguous names and reusing a branch for unrelated work.
+
+### 8.3 Lifecycle
+1. **Inspect:** check working tree, current branch, upstream, local/remote branches, recent history, and relevant changes.
+2. **Select base:** identify and confirm the correct base branch and starting commit.
+3. **Create or reuse:** create a task-specific branch or deliberately reuse a valid existing one; confirm it is not stale or carrying unrelated changes.
+4. **Develop:** keep changes within scope and commits cohesive; satisfy the documentation-first plan commit gate on the agreed working branch before meaningful implementation.
+5. **Synchronize:** inspect upstream movement and divergence. Integrate changes using the project's documented method; resolve conflicts intentionally.
+6. **Verify:** run required checks on the proposed integration result.
+7. **Integrate:** use the project's approved pull request, merge, fast-forward, squash, rebase, or promotion policy. Confirm the destination and resulting commit.
+8. **Close:** record integration evidence and clean up only branches that are safely integrated and no longer needed. Retain branches required for release support, maintenance, or investigation.
+
+### 8.4 Safety and recovery
+- Never assume a branch is safe to delete because its name looks temporary. Check whether its commits are integrated or contain unique work.
+- Do not switch branches with uncommitted changes until their disposition is clear; preserve changes and prevent accidental cross-task contamination.
+- Do not force-push, rewrite shared history, hard-reset, or delete unmerged work without inspecting impact and obtaining explicit user approval.
+- Resolve conflicts deliberately. Inspect both sides, preserve intended behavior, and rerun relevant checks after resolution.
+- If a branch is stale, diverged, or ambiguous, inspect its history and propose a recovery path instead of guessing.
+- A successful merge operation alone does not prove the integrated result works; verify the destination branch.
+
+### 8.5 Relationship to the change lifecycle
+The Plan → Document → Execute → Verify → Close lifecycle remains authoritative. Branching is an execution and collaboration mechanism; it does not replace the plan, acceptance criteria, verification, or formal closure requirements.
+
+## 9. Task contract
 
 Every active task should include:
 - Unique task reference.
@@ -161,7 +195,7 @@ Every active task should include:
 
 Keep tasks small enough to verify. Split tasks that contain unrelated outcomes.
 
-## 9. State and evidence model
+## 10. State and evidence model
 
 Use statuses consistently:
 - `proposed`
@@ -176,7 +210,7 @@ Use statuses consistently:
 
 Do not equate implementation with verification. Evidence may include test output, reproducible steps, commit SHA, deployment URL, screenshots, logs, or measured behavior. Record the evidence type and what it actually proves.
 
-## 10. Change and discrepancy management
+## 11. Change and discrepancy management
 
 When implementation and documentation disagree:
 1. Identify the exact disagreement.
@@ -188,7 +222,7 @@ When implementation and documentation disagree:
 
 Never silently overwrite a previously accepted requirement or decision. Mark it superseded and link the replacement.
 
-## 11. Scaling the framework
+## 12. Scaling the framework
 
 Scale documentation with project complexity:
 - **Small project:** a compact identity/state file, roadmap, task list, and log may be enough.
@@ -197,7 +231,7 @@ Scale documentation with project complexity:
 
 Do not create documents merely to satisfy a template. Every record must have a clear purpose, owner, update trigger, and canonical location.
 
-## 12. Definition of a healthy project
+## 13. Definition of a healthy project
 
 A new session can determine, from the project's own repository:
 - What the project is currently intended to achieve.
@@ -206,6 +240,7 @@ A new session can determine, from the project's own repository:
 - What is verified and what is not.
 - Which milestone is active.
 - What is committed, merely proposed, deferred, or blocked.
+- Which branch contains active work, its base and integration status, and the next branch action when branch-based work is used.
 - Why important decisions were made.
 - What the next bounded action is.
 - How to verify that action.
