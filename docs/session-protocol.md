@@ -1,6 +1,6 @@
 # Session Protocol
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Parent agreement:** [Permanent AI Working Agreement](../AI_WORKING_AGREEMENT.md)
 
 ## Start: resume from evidence
@@ -39,6 +39,18 @@ If a critical assumption is uncertain, run a small, time-boxed feasibility test 
 
 For identity-related work, explicitly state which values are mutable, which stable IDs/contracts must remain unchanged, and which migrations or compatibility checks are required.
 
+## Mandatory pre-execution gate: plan and commit
+
+For an approved meaningful change or upgrade, implementation starts only after the plan is finalized and the relevant records in the target project's repository have been updated and committed.
+
+1. Finalize objective, rationale, included scope, exclusions, dependencies, risks/assumptions, affected components, acceptance criteria, verification method, and closure conditions.
+2. Update the relevant project-owned roadmap/milestone, requirement, architecture, task, and state records as applicable. Do not update unrelated records merely to satisfy a checklist.
+3. Define the execution sequence and explicit stop/closure condition.
+4. Commit the plan and confirm the commit SHA and changed paths.
+5. If the plan cannot be committed because access or Git is unavailable, pause implementation and report the blocker. The only exception is a small, time-boxed feasibility probe explicitly scoped to test a risky assumption; document its result before finalizing the plan.
+
+All project-specific content remains in the target project's repository. This universal protocol contains no individual project's roadmap, architecture, tasks, or status.
+
 ## Execute: preserve boundaries
 
 - Work only within the agreed scope.
@@ -74,6 +86,19 @@ Update all affected records in the target project's canonical repository:
 Keep documents mutually consistent. Remove stale next-action references and link superseded records rather than erasing important history.
 
 Commit documentation and implementation changes to the canonical project repository when access and permissions allow. Report the commit SHA and changed paths only after successful confirmation.
+
+## Formal change closure
+
+A change is not closed when implementation is merely finished. After verification:
+
+1. Evaluate every acceptance criterion against actual evidence.
+2. Mark the outcome accurately: verified, implemented_unverified, blocked, deferred, or cancelled.
+3. Reconcile affected project documentation, including roadmap/milestone, task, requirements, architecture, decisions, execution log, and current state as applicable.
+4. Record verification evidence, failures, limitations, follow-up items, and commit/deployment references.
+5. Commit the reconciled closure records to the target project's canonical repository and confirm the commit.
+6. Mark the change `closed_verified` only when acceptance criteria pass, evidence is recorded, documentation is reconciled, and the closure commit is confirmed. Otherwise retain the appropriate non-closed status and state what remains.
+
+Stop at the agreed closure boundary. New ideas or additional scope become separate candidates or follow-up plans.
 
 ## Close: leave a clean handoff
 
