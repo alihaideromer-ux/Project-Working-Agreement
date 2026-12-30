@@ -17,7 +17,7 @@ A universal, repository-independent method for starting, managing, evolving, and
 
 The agreement is independent of any individual project, application, product, or project-management tool. It does not own project roadmaps, implementation records, architecture, task lists, or execution history.
 
-Every project keeps its own authoritative records in its own canonical Git repository (or an explicitly designated documentation repository). ProjectOS and every other project follow the same agreement; none is its home or prerequisite.
+Every project keeps its own authoritative records in its own canonical Git repository (or an explicitly designated documentation repository). Every project follows the same agreement; no individual project is its home or prerequisite.
 
 ## Resume instruction
 
