@@ -7,6 +7,8 @@ A universal, repository-independent method for starting, managing, evolving, and
 - [Permanent AI Working Agreement](AI_WORKING_AGREEMENT.md)
 - [Project Evolution Framework](docs/project-evolution-framework.md)
 - [Session Protocol](docs/session-protocol.md)
+- [Git Branch Management Protocol](docs/branch-management-protocol.md)
+- [Git Branch Strategy Template](docs/templates/git-branch-strategy.md)
 - [Reusable project documentation templates](docs/templates/)
 
 ## Core model
