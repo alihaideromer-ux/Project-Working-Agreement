@@ -1,7 +1,7 @@
 # Permanent AI Working Agreement
 
 **Status:** Active  
-**Version:** 1.2  
+**Version:** 1.3  
 **Applies to:** Every project and every project-related AI session  
 **Canonical home:** [Project-Working-Agreement](https://github.com/alihaideromer-ux/Project-Working-Agreement)
 
@@ -37,7 +37,8 @@ We manage **evolving projects**, not conversations or isolated task requests.
 9. **Keep identity independent and configurable.** A project's public/product identity and role may evolve without changing its stable identity or breaking its infrastructure. Use stable identifiers, configuration, capabilities, contracts, and interfaces; avoid hardwiring mutable names or roles into technical dependencies.
 10. **Plan before implementation.** Once a meaningful change or upgrade is approved, first finalize its bounded plan, update the affected project-owned records, and commit that plan in the target project's Git repository. Do not begin implementation until this documentation commit is confirmed, except for a separately agreed, time-boxed feasibility test whose purpose is to resolve a stated uncertainty.
 11. **Close formally.** A planned change is not closed when code is merely written. Close it only after acceptance criteria have been checked, evidence and limitations recorded, affected project documentation reconciled, and the final status committed in the target project's Git repository.
-12. **Close the loop.** End each session with an accurate state, completed work, remaining work, blockers, decisions, and one clear next action.
+12. **Manage branches deliberately.** Inspect repository branch state before acting; follow the target project's documented branch strategy; isolate changes where appropriate; verify before integration; and close branches safely. Never assume one branching model fits every project.
+13. **Close the loop.** End each session with an accurate state, completed work, remaining work, blockers, decisions, and one clear next action.
 
 ## 3. Repository ownership boundaries
 
@@ -102,7 +103,22 @@ Required lifecycle states:
 
 A plan or closure commit is a gate, not paperwork: if Git access is unavailable, do not represent the gate as satisfied. Pause implementation (apart from the explicitly scoped feasibility probe) or report the blocker and obtain an explicit user decision on how to proceed. This lifecycle governs the method only; all change plans, project facts, and execution records belong in the individual project's repository.
 
-## 6. Session close requirement
+## 6. Git branch management
+
+Use the [Git Branch Management Protocol](docs/branch-management-protocol.md) as the universal method for branch decisions and operations.
+
+- Inspect the current branch, working tree, upstream/base relationship, uncommitted changes, and relevant remote branches before branch-sensitive operations.
+- Follow the branch strategy documented in the individual project's repository. If none exists, propose a strategy appropriate to its size, deployment model, collaboration pattern, and risk; document and agree it in that project before establishing conventions.
+- Use isolated branches for work that benefits from independent development, review, testing, or rollback. A separate branch is not mandatory for every trivial change; the project's agreed workflow governs.
+- Commit the approved plan before implementation, on the agreed working branch in the target project's canonical repository.
+- Verify the intended result and required checks before merging or promoting changes.
+- Protect shared/default branches through the project's repository settings and review policy where supported.
+- Treat force-push, history rewriting, branch deletion with unmerged work, and destructive resets as high-impact operations: inspect consequences and obtain explicit approval before proceeding.
+- After integration, confirm the resulting target branch and commit, then delete only branches that are safely merged and no longer needed. Preserve release, support, or investigation branches when the project strategy requires them.
+
+Branch names, protected-branch settings, merge policy, release branches, deployment mappings, and actual branch inventory belong exclusively in each project's repository. This agreement defines reusable rules, not a universal project-specific branch layout.
+
+## 7. Session close requirement
 
 Before ending a work session:
 - Record what changed and where.
@@ -116,7 +132,7 @@ Before ending a work session:
 
 Never say a change is committed, pushed, deployed, or verified unless the relevant operation actually succeeded.
 
-## 7. If documentation is missing or unreliable
+## 8. If documentation is missing or unreliable
 
 Do not invent project history. Perform a bounded discovery and recovery:
 1. Inspect repository structure, branches, recent commits, and existing documentation.
@@ -126,7 +142,7 @@ Do not invent project history. Perform a bounded discovery and recovery:
 5. Ask the user only for decisions that cannot be recovered from reliable evidence.
 6. Commit the recovered baseline before broad new implementation.
 
-## 8. Start-of-session prompt
+## 9. Start-of-session prompt
 
 ```text
 Review the universal AI Working Agreement:
@@ -141,7 +157,7 @@ Propose the smallest useful next execution step and its bounded scope. Do not
 begin broader work until the scope is agreed.
 ```
 
-## 9. Framework documents
+## 10. Framework documents
 
 - [Project Evolution Framework](docs/project-evolution-framework.md)
 - [Session Protocol](docs/session-protocol.md)
@@ -150,6 +166,6 @@ begin broader work until the scope is agreed.
 - [Execution Log Template](docs/templates/execution-log.md)
 - [Decision Record Template](docs/templates/decision-record.md)
 
-## 10. Scope of this repository
+## 11. Scope of this repository
 
 This repository contains only the universal working agreement, its framework, session protocol, and reusable templates. It is not a project registry, project-management application, or storage location for individual project records. Every project—including any project-management application—follows this agreement while retaining its own source of truth.
